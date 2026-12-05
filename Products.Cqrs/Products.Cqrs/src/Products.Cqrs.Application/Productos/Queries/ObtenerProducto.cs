@@ -6,7 +6,7 @@ using Products.Cqrs.Application.Common;
 
 namespace Products.Cqrs.Application.Productos.Queries;
 
-public sealed record ObtenerProductoQuery(Guid Id) : IQuery<ProductoDetalleResponse>;
+public sealed record ObtenerProductoQuery(int Id) : IQuery<ProductoDetalleResponse>;
 
 public sealed class ObtenerProductoQueryHandler(IProductosReadStore readStore)
     : IQueryHandler<ObtenerProductoQuery, ProductoDetalleResponse>

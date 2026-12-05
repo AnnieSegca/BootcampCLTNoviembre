@@ -14,11 +14,9 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // Composition Root
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration["Persistence:DatabaseName"] ?? "ProductosDb");
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
-
-app.Services.InicializarBaseDeDatos();
 
 app.UseExceptionHandler();
 

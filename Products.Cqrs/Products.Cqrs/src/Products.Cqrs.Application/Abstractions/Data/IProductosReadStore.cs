@@ -9,5 +9,5 @@ namespace Products.Cqrs.Application.Abstractions.Data;
 public interface IProductosReadStore
 {
     Task<IReadOnlyList<ProductoResumenResponse>> ListarAsync(CancellationToken cancellationToken = default);
-    Task<ProductoDetalleResponse?> ObtenerPorIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<ProductoDetalleResponse?> ObtenerPorIdAsync(int id, CancellationToken cancellationToken = default);
 }

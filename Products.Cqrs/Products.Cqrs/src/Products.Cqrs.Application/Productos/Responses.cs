@@ -3,14 +3,14 @@
 namespace Products.Cqrs.Application.Productos;
 
 public sealed record ProductoResumenResponse(
-    Guid Id,
+    int Id,
     string Name,
     decimal Price,
     int Stock,
     string Estado);
 
 public sealed record ProductoDetalleResponse(
-    Guid Id,
+    int Id,
     string Name,
     string? Description,
     decimal Price,

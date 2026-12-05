@@ -1,7 +1,6 @@
 ﻿using Products.Cqrs.Application.Abstractions;
 using Products.Cqrs.Application.Abstractions.Messaging;
 using Products.Cqrs.Application.Common;
-using Products.Cqrs.Application.Productos.Commands.EliminarProducto;
 using Products.Cqrs.Domain.Productos;
 
 namespace Products.Cqrs.Application.Productos.Commands.EliminarProducto;
@@ -9,9 +8,9 @@ namespace Products.Cqrs.Application.Productos.Commands.EliminarProducto;
 public sealed class EliminarProductoCommandHandler(
     IProductRepository repository,
     IUnitOfWork unitOfWork)
-    : ICommandHandler<EliminarProductoCommand, bool>
+    : ICommandHandler<EliminarProductoCommand, Unit>
 {
-    public async Task<bool> Handle(EliminarProductoCommand command, CancellationToken ct)
+    public async Task<Unit> Handle(EliminarProductoCommand command, CancellationToken ct)
     {
         var producto = await repository.GetByIdAsync(command.Id, ct)
             ?? throw new NotFoundException($"Producto con Id {command.Id} no encontrado.");
@@ -19,6 +18,6 @@ public sealed class EliminarProductoCommandHandler(
         repository.Remove(producto);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return true;
+        return Unit.Value;
     }
 }

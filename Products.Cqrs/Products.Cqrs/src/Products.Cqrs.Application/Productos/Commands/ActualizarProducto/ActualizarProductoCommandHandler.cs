@@ -8,16 +8,21 @@ namespace Products.Cqrs.Application.Productos.Commands.ActualizarProducto;
 public sealed class ActualizarProductoCommandHandler(
     IProductRepository repository,
     IUnitOfWork unitOfWork)
-    : ICommandHandler<ActualizarProductoCommand, bool>
+    : ICommandHandler<ActualizarProductoCommand, Unit>
 {
-    public async Task<bool> Handle(ActualizarProductoCommand command, CancellationToken ct)
+    public async Task<Unit> Handle(ActualizarProductoCommand command, CancellationToken ct)
     {
         var producto = await repository.GetByIdAsync(command.Id, ct)
             ?? throw new NotFoundException($"Producto con Id {command.Id} no encontrado.");
 
-        producto.Actualizar(command.Name, command.Description, command.Price, command.Stock);
+        producto.Actualizar(
+            command.Name, 
+            command.Description, 
+            command.Price, 
+            command.Stock,
+            command.Estado);
         repository.Update(producto);
         await unitOfWork.SaveChangesAsync(ct);
-        return true;
+        return Unit.Value;
     }
 }

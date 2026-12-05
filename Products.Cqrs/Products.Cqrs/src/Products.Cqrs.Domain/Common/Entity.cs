@@ -2,7 +2,7 @@
 
     public abstract class Entity
     {
-        public Guid Id { get; protected init; }
+        public int Id { get; protected set; }
     }
 
     /// <summary>Violacion de una regla de negocio del dominio.</summary>

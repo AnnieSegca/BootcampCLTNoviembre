@@ -5,7 +5,7 @@ using Products.Cqrs.Infrastructure.Persistence;
 
 namespace Products.Cqrs.Infrastructure.ReadModels;
 
-/// <summary>Lado de LECTURA: proyecciones directas a DTO, sin tracking y sin pasar por el agregado.</summary>
+/// <summary>Lado de LECTURA: proyecciones directas a DTO, sin tracking y sin pasar por el agregado. EF gggenera un SELECT solo con las columnas necesarias. En produccion podr{ia apuntar a una replica de lectura de PostgreSQL o usar Dapper con SQL propio</summary>
 internal sealed class ProductosReadStore(ProductosDbContext db) : IProductosReadStore
 {
     public async Task<IReadOnlyList<ProductoResumenResponse>> ListarAsync(CancellationToken ct = default)
@@ -19,7 +19,7 @@ internal sealed class ProductosReadStore(ProductosDbContext db) : IProductosRead
                 p.Estado.ToString()))
             .ToListAsync(ct);
 
-    public Task<ProductoDetalleResponse?> ObtenerPorIdAsync(Guid id, CancellationToken ct = default)
+    public Task<ProductoDetalleResponse?> ObtenerPorIdAsync(int id, CancellationToken ct = default)
         => db.Productos.AsNoTracking()
             .Where(p => p.Id == id)
             .Select(p => new ProductoDetalleResponse(
