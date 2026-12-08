@@ -4,6 +4,18 @@
     <File Path="database/02_insert_products.sql" />
     <File Path="database/03_select_products.sql" />
   </Folder>
+  <Folder Name="/helm/" />
+  <Folder Name="/helm/bootcamp-api/">
+    <File Path="helm/bootcamp-api/Chart.yaml" />
+    <File Path="helm/bootcamp-api/README.md" />
+    <File Path="helm/bootcamp-api/values.yaml" />
+  </Folder>
+  <Folder Name="/helm/bootcamp-api/templates/">
+    <File Path="helm/bootcamp-api/templates/configmap.yaml" />
+    <File Path="helm/bootcamp-api/templates/deployment.yaml" />
+    <File Path="helm/bootcamp-api/templates/secret.yaml" />
+    <File Path="helm/bootcamp-api/templates/service.yaml" />
+  </Folder>
   <Folder Name="/k8s/">
     <File Path="k8s/configmap.yaml" />
     <File Path="k8s/deployment.yaml" />
