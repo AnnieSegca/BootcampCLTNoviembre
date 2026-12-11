@@ -1,6 +1,9 @@
 ﻿using Products.Cqrs.Application.Abstractions.Messaging;
+using Products.Cqrs.Application.Productos;
+using Products.Cqrs.Application.Productos.Commands.ActivarProducto;
 using Products.Cqrs.Application.Productos.Commands.ActualizarProducto;
 using Products.Cqrs.Application.Productos.Commands.CrearProducto;
+using Products.Cqrs.Application.Productos.Commands.DesactivarProducto;
 using Products.Cqrs.Application.Productos.Commands.EliminarProducto;
 using Products.Cqrs.Application.Productos.Commands.PatchProducto;
 using Products.Cqrs.Application.Productos.Queries;
@@ -33,13 +36,16 @@ public static class ProductosEndpoints
         {
             //var id = await sender.Send(command, ct);
             //return TypedResults.Created($"/v1/api/productos/{id}", new { id });
-            await sender.Send(command, ct);
-            return TypedResults.StatusCode(StatusCodes.Status201Created);
+            //await sender.Send(command, ct);
+            //return TypedResults.StatusCode(StatusCodes.Status201Created);
+            var response = await sender.Send(command, ct);
+            return TypedResults.Created($"/api/products/{response.Id}", response);
         })
             .WithName("CrearProducto")
+            .Produces<ProductoDetalleResponse>(StatusCodes.Status201Created)
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
-
+        //actualizar
         group.MapPut("/{id:int}", async (int id, ActualizarProductoRequest request, ISender sender, CancellationToken ct) =>
         {
             var command = new ActualizarProductoCommand(
@@ -57,7 +63,7 @@ public static class ProductosEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
-
+        //actualizar parcial
         group.MapPatch("/{id:int}", async (int id, PatchProductoRequest request, ISender sender, CancellationToken ct) =>
         {
             var command = new PatchProductoCommand(
@@ -78,6 +84,29 @@ public static class ProductosEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
+        // borrado logico
+        group.MapPatch("/{id:int}/desactivar", async (int id, ISender sender, CancellationToken ct) =>
+        {
+            await sender.Send(new DesactivarProductoCommand(id), ct);
+            return TypedResults.NoContent();
+        })
+            .WithName("DesactivarProducto")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+
+        //activar
+        group.MapPatch("/{id:int}/activar", async (int id, ISender sender, CancellationToken ct) =>
+        {
+            await sender.Send(new ActivarProductoCommand(id), ct);
+            return TypedResults.NoContent();
+        })
+            .WithName("ActivarProducto")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+
+        //borrar
         group.MapDelete("/{id:int}", async (int id, ISender sender, CancellationToken ct) =>
         {
             await sender.Send(new EliminarProductoCommand(id), ct);

@@ -1,5 +1,7 @@
 ﻿
 
+using Products.Cqrs.Domain.Productos;
+
 namespace Products.Cqrs.Application.Productos;
 
 public sealed record ProductoResumenResponse(
@@ -7,7 +9,9 @@ public sealed record ProductoResumenResponse(
     string Name,
     decimal Price,
     int Stock,
-    string Estado);
+    EstadoProducto Estado,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt);
 
 public sealed record ProductoDetalleResponse(
     int Id,
@@ -15,4 +19,6 @@ public sealed record ProductoDetalleResponse(
     string? Description,
     decimal Price,
     int Stock,
-    string Estado);
+    EstadoProducto Estado,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt);

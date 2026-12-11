@@ -1,9 +1,11 @@
 ﻿using FluentValidation;
+using Products.Cqrs.Application.Productos.Commands;
+using Products.Cqrs.Domain.Productos;
 namespace Products.Cqrs.Application.Productos.Commands.CrearProducto;
 
 public sealed class CrearProductoCommandValidator : AbstractValidator<CrearProductoCommand>
 {
-    public CrearProductoCommandValidator()
+    /*public CrearProductoCommandValidator(ProductSettings settings)
     {
         RuleFor(x => x.Name)
             .NotEmpty().WithMessage("El nombre es obligatorio.")
@@ -17,5 +19,15 @@ public sealed class CrearProductoCommandValidator : AbstractValidator<CrearProdu
 
         RuleFor(x => x.Estado)
                 .IsInEnum().WithMessage("El estado debe ser Activo (1) o Inactivo (2).");
+    }*/
+  
+    public CrearProductoCommandValidator(ProductSettings settings)
+    {
+        RuleFor(x => x.Name).ValidName();
+        RuleFor(x => x.Description).ValidDescription();
+        RuleFor(x => x.Price).ValidPrice();
+        RuleFor(x => x.Stock).ValidStock(settings.MinimumStock);
+        RuleFor(x => x.Estado).ValidEstado();
     }
 }
+

@@ -1,8 +1,11 @@
 ﻿using Products.Cqrs.Domain.Common;
 
 namespace Products.Cqrs.Domain.Productos;
-
-    public class Product : Entity
+/// <summary>
+/// Agregado raiz. Modelo rico: el estado solo cambia a traves de metodos que protegen las invariantes.
+/// No conoce EF Core, PostgreSQL ni HTTP: el mapeo a la tabla "products" vive en Infrastructure.
+/// </summary>
+public class Product : Entity
 {
     public const int NameMaxLength = 150;
     public const int DescriptionMaxLength = 500;
@@ -17,12 +20,25 @@ namespace Products.Cqrs.Domain.Productos;
     public DateTime? UpdatedAt { get; private set; }
 
 
-    public static Product Crear(string name, string? description, decimal price, int stock, EstadoProducto estado = EstadoProducto.Activo)
+    public static Product Crear(
+        string name, 
+        string? description, 
+        decimal price, 
+        int stock, 
+        EstadoProducto estado = EstadoProducto.Activo)
     {
-        Validar(name, description, price, stock);
-        ValidarEstado(estado);
+        var producto = new Product
+        {
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = null
+        };
 
-        return new Product
+        producto.SetData(name, description, price, stock, estado);
+        return producto;
+        /*
+         Validar(name, description, price, stock);
+         ValidarEstado(estado);
+          return new Product
         {            
             Name = name.Trim(),
             Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim(),
@@ -31,19 +47,24 @@ namespace Products.Cqrs.Domain.Productos;
             Estado = estado,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = null
-        };
+        };*/
     }
 
     public void Actualizar(string name, string? description, decimal price, int stock, EstadoProducto estado)
     {
+        
+        {
+            SetData(name, description, price, stock, Estado);
+            UpdatedAt = DateTime.UtcNow;
+        }
+        /*
         Validar(name, description, price, stock);
         ValidarEstado(estado);
-
         Name = name.Trim();
         Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
         Price = price;
         Stock = stock;
-        UpdatedAt = DateTime.UtcNow;
+        UpdatedAt = DateTime.UtcNow;*/
     }
 
     public void ActualizarParcial(
@@ -94,15 +115,35 @@ namespace Products.Cqrs.Domain.Productos;
     }
 
     public void Desactivar() {
+        if (Estado == EstadoProducto.Inactivo)
+            throw new DomainException("El producto ya se encuentra inactivo.");
         Estado = EstadoProducto.Inactivo;
         UpdatedAt = DateTime.UtcNow;
     } 
 
     public void Activar() {
+        if (Estado == EstadoProducto.Activo)
+            throw new DomainException("El producto ya se encuentra activo.");
         Estado = EstadoProducto.Activo;
         UpdatedAt = DateTime.UtcNow;
     }
 
+    private void SetData(
+        string name,
+        string? description,
+        decimal price,
+        int stock,
+        EstadoProducto estado)
+    {
+        Validar(name, description, price, stock);
+        ValidarEstado(estado);
+
+        Name = name.Trim();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+        Price = price;
+        Stock = stock;
+        Estado = estado;
+    }
     private static void ValidarEstado(EstadoProducto estado)
     {
         if (!Enum.IsDefined(typeof(EstadoProducto), estado))

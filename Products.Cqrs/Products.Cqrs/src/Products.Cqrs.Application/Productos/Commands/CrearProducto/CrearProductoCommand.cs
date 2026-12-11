@@ -10,4 +10,4 @@ public sealed record CrearProductoCommand(
     string? Description,
     decimal Price,
     int Stock,
-    EstadoProducto Estado = EstadoProducto.Activo) : ICommand<Unit>;
+    EstadoProducto Estado = EstadoProducto.Activo) : ICommand<ProductoDetalleResponse>;
