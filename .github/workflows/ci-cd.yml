@@ -18,6 +18,9 @@ jobs:
   ci:
     name: Build, test and publish
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Products.Cqrs/Products.Cqrs
     outputs:
       image_tag: ${{ steps.meta.outputs.tag }}
 
@@ -64,8 +67,8 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./Products.Cqrs/Products.Cqrs
+          file: ./Products.Cqrs/Products.Cqrs/Dockerfile
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/bootcamp-clt-api:${{ steps.meta.outputs.tag }}
@@ -79,6 +82,9 @@ jobs:
     runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 10
     environment: local
+    defaults:
+      run:
+        working.directory: Products.Cqrs/Products.Cqrs
 
     steps:
       - name: Checkout
