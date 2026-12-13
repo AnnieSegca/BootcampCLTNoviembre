@@ -163,7 +163,7 @@ jobs:
             --rm `
             --command -- `
             curl --fail --silent --show-error --retry 10 --retry-delay 2 --max-time 10 `
-              http://bootcamp-api/v1/api/products
+              http://bootcamp-api/v1/api/productos
           if ($LASTEXITCODE -ne 0) {
             throw 'La prueba HTTP de la API fallo.'
           }
