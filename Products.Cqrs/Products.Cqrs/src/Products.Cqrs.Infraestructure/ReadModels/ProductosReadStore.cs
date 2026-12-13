@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Products.Cqrs.Application.Abstractions.Data;
 using Products.Cqrs.Application.Productos;
-using Products.Cqrs.Infrastructure.Persistence;
+using Products.Cqrs.Infraestructure.Persistence;
 
-namespace Products.Cqrs.Infrastructure.ReadModels;
+namespace Products.Cqrs.Infraestructure.ReadModels;
 
 /// <summary>Lado de LECTURA: proyecciones directas a DTO, sin tracking y sin pasar por el agregado. EF genera un SELECT solo con las columnas necesarias. En produccion podr{ia apuntar a una replica de lectura de PostgreSQL o usar Dapper con SQL propio</summary>
 internal sealed class ProductosReadStore(ProductosDbContext db) : IProductosReadStore

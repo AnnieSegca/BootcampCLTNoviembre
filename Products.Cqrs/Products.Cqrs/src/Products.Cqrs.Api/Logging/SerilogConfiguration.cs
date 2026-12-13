@@ -11,7 +11,8 @@ namespace Products.Cqrs.Api.Logging;
 /// </summary>
 public static class SerilogConfiguration
 {
-    public const string ApplicationName = "BootcampCLTNoviembre.Api";
+    //public const string ApplicationName = "BootcampCLTNoviembre.Api";
+    public const string ApplicationName = "Products.Cqrs.Api";
 
     private const string ConsoleTemplate =
         "[{Timestamp:HH:mm:ss.fff} {Level:u3}] {SourceContext} {Message:lj} " +

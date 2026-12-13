@@ -31,6 +31,24 @@ spec:
                 name: {{ .Values.configMap.name }}
             - secretRef:
                 name: {{ .Values.secret.name }}
+          # Downward API: identifica al pod en cada log de Seq
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
           startupProbe:
             tcpSocket:
               port: http
@@ -39,17 +57,15 @@ spec:
           readinessProbe:
             tcpSocket:
               port: http
-            initialDelaySeconds: {{ .Values.probes.readiness.initialDelaySeconds }}
+            initialDelaySeconds:
+              {{ .Values.probes.readiness.initialDelaySeconds }}
             periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
           livenessProbe:
             tcpSocket:
               port: http
-            initialDelaySeconds: {{ .Values.probes.liveness.initialDelaySeconds }}
+            initialDelaySeconds:
+              {{ .Values.probes.liveness.initialDelaySeconds }}
             periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
-          resources:
-            {{- toYaml .Values.resources | nindent 12 }}
-          securityContext:
-            {{- toYaml .Values.securityContext | nindent 12 }}
-      securityContext:
-        {{- toYaml .Values.podSecurityContext | nindent 8 }}
-
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {{- toYaml .Values.securityContext | nindent 12 }}
+      securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}

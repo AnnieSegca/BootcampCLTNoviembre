@@ -1,6 +1,6 @@
 ﻿using Products.Cqrs.Domain.Productos;
 
-namespace Products.Cqrs.Infrastructure.Persistence;
+namespace Products.Cqrs.Infraestructure.Persistence;
 
 /// <summary>Datos de ejemplo. Se crean usando el propio dominio, respetando sus reglas.</summary>
 public static class DatosIniciales

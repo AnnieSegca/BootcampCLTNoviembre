@@ -2,9 +2,14 @@
 using Products.Cqrs.Application.Abstractions;
 using Products.Cqrs.Domain.Productos;
 using Npgsql;
+using Products.Cqrs.Domain;
 
-namespace Products.Cqrs.Infrastructure.Persistence;
+namespace Products.Cqrs.Infraestructure.Persistence;
 
+/// <summary>
+/// 1. El Nucleo (DbContext) + 2. Colecciones (DbSet). Tambien es la Unidad de Trabajo:
+/// SaveChangesAsync confirma todos los cambios del comando en una sola transaccion.
+/// </summary>
 public sealed class ProductosDbContext(DbContextOptions<ProductosDbContext> options) : DbContext(options), IUnitOfWork
 {
     public DbSet<Product> Productos => Set<Product>();
@@ -24,8 +29,8 @@ public sealed class ProductosDbContext(DbContextOptions<ProductosDbContext> opti
         })
         {
             // Carrera entre dos requests concurrentes que pasaron la validacioini previa: el indice unico
-            throw new CannotUnloadAppDomainException("Ya existe un producto con ese nombre.");
-            //throw new DomainException("Ya existe un producto con ese nombre.");
+            //throw new CannotUnloadAppDomainException("Ya existe un producto con ese nombre.");
+            throw new DomainException("Ya existe un producto con ese nombre.");
         }
     }
 }

@@ -5,7 +5,7 @@ using Products.Cqrs.Api.Logging;
 using Products.Cqrs.Api.Middleware;
 using Products.Cqrs.Application;
 using Products.Cqrs.Application.Productos;
-using Products.Cqrs.Infrastructure;
+using Products.Cqrs.Infraestructure;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -48,7 +48,6 @@ SerilogConfiguration.Configure(logger, context.Configuration, context.HostingEnv
     app.MapProductosEndpoints();
     Log.Information("Iniciando {Application} en entorno {Environment}",
             SerilogConfiguration.ApplicationName, app.Environment.EnvironmentName);
-    
     app.Run();
     return 0;
 }

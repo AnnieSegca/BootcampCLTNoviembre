@@ -1,8 +1,5 @@
 ﻿using FluentValidation;
 using Products.Cqrs.Domain.Productos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Products.Cqrs.Application.Productos.Commands;
 

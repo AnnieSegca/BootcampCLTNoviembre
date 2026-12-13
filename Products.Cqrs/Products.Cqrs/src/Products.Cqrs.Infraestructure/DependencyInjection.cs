@@ -4,11 +4,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Products.Cqrs.Application.Abstractions;
 using Products.Cqrs.Application.Abstractions.Data;
 using Products.Cqrs.Domain.Productos;
-using Products.Cqrs.Infrastructure.Persistence;
-using Products.Cqrs.Infrastructure.ReadModels;
+using Products.Cqrs.Infraestructure.Persistence;
+using Products.Cqrs.Infraestructure.ReadModels;
 
 
-namespace Products.Cqrs.Infrastructure;
+namespace Products.Cqrs.Infraestructure;
 
 public static class DependencyInjection
 {

@@ -1,4 +1,5 @@
-﻿using Products.Cqrs.Application.Abstractions;
+﻿using Microsoft.Extensions.Logging;
+using Products.Cqrs.Application.Abstractions;
 using Products.Cqrs.Application.Abstractions.Messaging;
 using Products.Cqrs.Application.Common;
 using Products.Cqrs.Domain.Productos;
@@ -7,7 +8,8 @@ namespace Products.Cqrs.Application.Productos.Commands.PatchProducto;
 
 public sealed class PatchProductoCommandHandler(
     IProductRepository repository,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    ILogger<PatchProductoCommandHandler> logger)
     : ICommandHandler<PatchProductoCommand, Unit>
 {
     public async Task<Unit> Handle(PatchProductoCommand command, CancellationToken ct)
@@ -26,6 +28,8 @@ public sealed class PatchProductoCommandHandler(
 
         repository.Update(producto);
         await unitOfWork.SaveChangesAsync(ct);
+        logger.LogInformation("Producto modificado parcialmente {ProductId} {ProductName}", producto.Id, producto.Name);
+
         return Unit.Value;
     }
 }
