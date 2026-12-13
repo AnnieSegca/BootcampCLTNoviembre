@@ -2,9 +2,7 @@ name: CI-CD BootcampCLTNoviembre
 
 on:
   push:
-    branches:
-      - main
-      - feature/minimal-api-clean-architecture-cqrs
+    branches: [main]
   workflow_dispatch:
 
 permissions:
