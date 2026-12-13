@@ -84,7 +84,7 @@ jobs:
     environment: local
     defaults:
       run:
-        working.directory: Products.Cqrs/Products.Cqrs
+        working-directory: Products.Cqrs/Products.Cqrs
 
     steps:
       - name: Checkout
