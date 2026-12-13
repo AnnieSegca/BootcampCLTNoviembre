@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:5234   
+@productoId = 1
+###baseurl 5125
+### id 11111111-1111-1111-1111-111111111111
+###
+### Listar productos       
+GET {{baseUrl}}/v1/api/productos
+
+### Obtener producto por Id
+GET {{baseUrl}}/v1/api/productos/{{productoId}}
+
+### Crear producto
+POST {{baseUrl}}/v1/api/productos
+Content-Type: application/json
+
+{
+  "name": "Monitor 27 Pulgadas",
+  "description": "IPS Full HD",
+  "price": 1850000,
+  "stock": 10
+}
+
+### Actualizar producto
+PUT {{baseUrl}}/v1/api/productos/{{productoId}}
+Content-Type: application/json
+
+{
+  "name": "Teclado Mecanico RGB",
+  "description": "Switch rojo",
+  "price": 270000,
+  "stock": 20
+}
+
+### Eliminar producto
+DELETE {{baseUrl}}/v1/api/productos/{{productoId}}
+
+### Producto inexistente (404)
+GET {{baseUrl}}/v1/api/productos/99999
